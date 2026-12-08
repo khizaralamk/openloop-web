@@ -25,11 +25,11 @@ export const STEPS: ReadonlyArray<{ id: StepId; label: string }> = [
 /** Keyword rules for complaint themes. First match per theme counts once per review. */
 export const COMPLAINT_RULES: ReadonlyArray<{ theme: string; words: string[] }> = [
     { theme: 'Connection drops', words: ['disconnect', 'connection', 'connect', 'drops', 'lag', 'latency', 'wifi', 'wi-fi', 'bluetooth'] },
-    { theme: 'Paywall and price', words: ['subscription', 'paywall', 'price', 'expensive', 'pay', 'money', 'refund', 'premium', 'charge'] },
+    { theme: 'Paywall and price', words: ['subscription', 'paywall', 'price', 'expensive', ' pay ', 'money', 'refund', 'premium', 'charge'] },
     { theme: 'Ads', words: [' ads', 'advert', 'commercial'] },
     { theme: 'Crashes and bugs', words: ['crash', 'bug', 'freeze', 'broken', "doesn't work", 'does not work', 'not working', 'stopped working'] },
     { theme: 'Setup is hard', words: ['setup', 'set up', 'install', 'helper', 'confusing', 'complicated', 'permission'] },
-    { theme: 'Outdated', words: ['update', 'outdated', 'old', 'abandoned', 'support'] },
+    { theme: 'Outdated', words: ['outdated', 'abandoned', 'no longer', 'not updated', 'never updated'] },
 ]
 
 export const AGENT_EXAMPLES = [
