@@ -10,13 +10,14 @@
 .wrap { width: min(1120px, 100% - 2 * clamp(20px, 5vw, 48px)); margin: 0 auto; }
 
 /* Nav */
-.topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
+.topbar { position: relative; z-index: 3; }
+.topbar.overlay { position: absolute; top: 0; left: 0; right: 0; }
 .topbar .wrap { display: flex; align-items: center; height: 72px; gap: 24px; }
 .topbar .brand { padding: 0; }
 .topbar nav { margin-left: auto; display: flex; gap: clamp(14px, 2.4vw, 28px); color: var(--grey); font-size: 14px; }
 .topbar nav a { transition: color var(--t); }
-.topbar nav a:hover { color: var(--ink); }
-@media (max-width: 560px) { .topbar .opt { display: none; } }
+.topbar nav a:hover, .topbar nav a.cur { color: var(--ink); }
+
 
 /* Hero */
 .hero { justify-content: center; }

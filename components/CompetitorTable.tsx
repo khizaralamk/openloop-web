@@ -20,7 +20,7 @@ export function CompetitorTable({ competitors }: { competitors: Competitor[] }) 
     }, [competitors, sort])
     const click = (key: Key) => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : key === 'name' ? 1 : -1 }))
     return (
-        <div className="card" style={{ padding: '4px 8px', overflow: 'auto' }}>
+        <div className="tablewrap">
             <table>
                 <thead>
                     <tr>

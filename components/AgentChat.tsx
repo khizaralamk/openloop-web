@@ -28,7 +28,7 @@ export function AgentChat({ hasKey }: { hasKey: boolean }) {
     return (
         <>
             {!hasKey ? (
-                <div className="notice" style={{ marginTop: 24 }}>
+                <div className="notice">
                     <b>No model key yet.</b> Create <code>examples/web/.env.local</code> with <code>GEMINI_API_KEY=…</code> (free tier) or <code>ANTHROPIC_API_KEY=…</code>, then restart <code>npm run dev</code>. The key stays on the server.
                 </div>
             ) : null}

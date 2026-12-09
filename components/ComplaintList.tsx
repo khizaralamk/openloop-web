@@ -3,9 +3,9 @@ import type { CompetitorComplaints } from '@/types/intelligence'
 export function ComplaintList({ items }: { items: CompetitorComplaints[] }) {
     if (!items.length) return <p className="sub">No competitor reviews could be read.</p>
     return (
-        <div className="grid2even">
+        <div className="complaints">
             {items.map((c) => (
-                <div key={c.appId} className="card">
+                <div key={c.appId} className="complaint">
                     <div className="row"><b style={{ fontWeight: 500 }}>{c.appName}</b><span className="sub" style={{ margin: '0 0 0 auto', fontSize: 12 }}>{c.reviewsRead} reviews read</span></div>
                     {c.themes.length === 0 ? <p className="sub" style={{ fontSize: 13 }}>No clear complaint in the reviews Apple shows.</p> : null}
                     {c.themes.slice(0, 3).map((t) => (

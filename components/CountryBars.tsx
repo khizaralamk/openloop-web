@@ -8,7 +8,7 @@ export function CountryBars({ countries }: { countries: CountryRating[] }) {
     const max = top[0]?.count ?? 1
     return (
         <div className="card">
-            <div className="row"><h2>Where the ratings come from</h2><span className="sub" style={{ margin: '0 0 0 auto', fontSize: 12 }}>{countries.length} countries</span></div>
+            <div className="rhead"><h2>Where the ratings come from</h2><span>{countries.length} countries</span></div>
             {top.length === 0 ? <p className="sub">No country has ratings yet.</p> : null}
             {top.map((c, i) => (
                 <div key={c.country} className="cbar">

@@ -1,0 +1,66 @@
+/* /demo and /agent in the landing's language: no borders, sharp corners, editorial spacing. */
+.page { padding: clamp(32px, 6vh, 64px) 0 clamp(64px, 10vh, 120px); }
+.ptitle { font-size: clamp(32px, 4vw, 52px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.05; }
+.psub { margin-top: 10px; color: var(--grey); font-size: clamp(15px, 1.4vw, 17px); max-width: 52ch; }
+.psub.small { font-size: 12.5px; }
+.phead { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+
+/* Search: underline input + sharp black button */
+.searchrow { display: flex; gap: 12px; align-items: center; margin-left: 0; width: min(420px, 100%); }
+.uline { flex: 1; min-width: 0; height: 44px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; outline: 0; font-size: 16px; padding: 0 2px; border-radius: 0; }
+.uline::placeholder { color: var(--mute); }
+.searchrow .btn { height: 44px; padding: 0 22px; }
+
+/* Progress */
+.prog { margin-top: clamp(28px, 5vh, 48px); }
+.pline { height: 2px; background: var(--soft); overflow: hidden; }
+.pline i { display: block; height: 100%; background: linear-gradient(90deg, #e11d48, #f472b6); transform-origin: left center; transition: transform 500ms ease; }
+.prog .steps { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; grid-template-columns: none; }
+.plabel, .psum { margin-top: 10px; font-size: 13px; color: var(--grey); }
+.psum { margin-top: 12px; }
+
+/* Results */
+.card { border: 0 !important; padding: 0; background: none; border-radius: 0; }
+.rsec { margin-top: clamp(48px, 8vh, 88px); }
+.grid2.rsec { gap: clamp(32px, 5vw, 72px); }
+.rhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.rhead h2 { font-size: 18px; font-weight: 500; letter-spacing: -0.015em; }
+.rhead span { font-size: 12.5px; color: var(--mute); }
+.big { font-size: clamp(56px, 7vw, 88px); font-weight: 400; letter-spacing: -0.04em; }
+.appicon { border: 0; }
+.facts { border-top: 0; padding-top: 0; }
+.cbar { grid-template-columns: minmax(90px, 28%) 1fr 56px; }
+
+.tablewrap { overflow: visible; }
+.tablewrap th { position: sticky; top: 0; background: #fff; z-index: 1; border-bottom: 1px solid var(--soft); padding-left: 0; }
+.tablewrap td { border-bottom: 0; padding-left: 0; }
+.tablewrap tbody tr:hover { background: var(--accs); }
+.flag { border: 0; background: var(--soft); border-radius: var(--btn-radius); }
+@media (max-width: 760px) { .tablewrap { overflow-x: auto; } }
+
+.complaints { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 5vw, 72px); }
+.complaint b { font-weight: 500; }
+.complaints .chip { border: 0; background: var(--soft); border-radius: var(--btn-radius); }
+.q { border-left: 0; padding-left: 0; color: var(--grey); }
+@media (max-width: 760px) { .complaints { grid-template-columns: 1fr; } }
+.openings .ops li { border-top: 0; padding: 10px 0; }
+.openings .oi { color: var(--ink); }
+
+.notice { border: 0 !important; border-radius: 0; background: var(--accs); margin-top: 16px; }
+
+/* Agent */
+.chatpage { max-width: 720px; }
+.thread { gap: 28px; }
+.bubble { border: 0; border-radius: 0; padding: 14px 16px; max-width: 100%; }
+.bubble.me { background: var(--soft); }
+.bubble.bot { padding: 0; }
+.bubble.blocked { background: var(--accs); padding: 14px 16px; }
+.tools { border-bottom: 0; padding-bottom: 4px; }
+.usage { border: 0; background: var(--soft); border-radius: var(--btn-radius); }
+.composer { position: sticky; bottom: 0; background: #fff; padding: 16px 0; margin-top: 24px; z-index: 2; }
+.composer textarea { border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent; padding: 10px 2px; font-size: 16px; }
+.composer .btn { height: 44px; align-self: flex-end; }
+.examples .chip { border: 0; background: var(--soft); }
+.btn.p:disabled { opacity: 1; background: var(--ink); color: #fff; cursor: default; }
+.topbar .brand { white-space: nowrap; }
+@media (max-width: 420px) { .topbar .brand { font-size: 13px; gap: 8px; } .topbar nav { gap: 12px; font-size: 13px; } }

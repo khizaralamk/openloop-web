@@ -1,13 +1,13 @@
 import { IntelligenceDashboard } from '@/components/IntelligenceDashboard'
-import { Sidebar } from '@/components/Sidebar'
+import { TopBar } from '@/components/TopBar'
 
-export const metadata = { title: 'App Store intelligence · openloops-appstore' }
+export const metadata = { title: 'Check any app · openloops-appstore' }
 
 export default function DemoPage() {
     return (
-        <div className="shell">
-            <Sidebar />
-            <main className="main"><IntelligenceDashboard /></main>
-        </div>
+        <>
+            <TopBar />
+            <main className="wrap page"><IntelligenceDashboard /></main>
+        </>
     )
 }

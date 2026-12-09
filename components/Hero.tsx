@@ -7,7 +7,7 @@ export function Hero() {
     return (
         <section className="panel hero">
             <GradientLine />
-            <TopBar />
+            <TopBar overlay />
             <div className="wrap">
                 <h1 className="display">Know any app on the App Store.</h1>
                 <p className="lede">Dragonfly has {DEMO_FACTS.worldRatings} ratings worldwide. The US store shows {DEMO_FACTS.usRatings}. This finds the other {DEMO_FACTS.worldRatings - DEMO_FACTS.usRatings}, plus the reviews and the competitors, as tools for an Openloops agent.</p>

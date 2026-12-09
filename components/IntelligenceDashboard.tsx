@@ -17,16 +17,18 @@ export function IntelligenceDashboard() {
     const [report, setReport] = useState<IntelligenceReport | null>(null)
     const [error, setError] = useState<string | null>(null)
     const [busy, setBusy] = useState(false)
+    const [tookMs, setTookMs] = useState<number | null>(null)
     const abort = useRef<AbortController | null>(null)
 
     const run = useCallback(async (q: string) => {
         abort.current?.abort()
         const ctrl = (abort.current = new AbortController())
-        setSteps({}); setReport(null); setError(null); setBusy(true); setLabel('Starting…')
+        setSteps({}); setReport(null); setError(null); setBusy(true); setLabel('Starting…'); setTookMs(null)
+        const t0 = performance.now()
         const handle = (e: ProgressEvent) => {
             if (e.type === 'step') setSteps((s) => ({ ...s, [e.step]: e.status }))
             else if (e.type === 'progress') setLabel(e.label)
-            else if (e.type === 'result') { setReport(e.report); setLabel('Done') }
+            else if (e.type === 'result') { setReport(e.report); setLabel('Done'); setTookMs(performance.now() - t0) }
             else setError(e.message)
         }
         try {
@@ -50,29 +52,31 @@ export function IntelligenceDashboard() {
 
     useEffect(() => { void run(DEFAULT_APP_ID); return () => abort.current?.abort() }, [run])
 
+    const summary = report && tookMs !== null ? `Done · ${report.world.countriesChecked}/155 countries · ${Math.round(tookMs / 1000)} s` : null
+
     return (
         <>
-            <div className="row" style={{ flexWrap: 'wrap', alignItems: 'flex-end' }}>
+            <div className="phead">
                 <div>
-                    <div className="eyebrow">01 · App Store intelligence</div>
-                    <h1 style={{ marginTop: 8 }}>{report ? `${report.app.name.split(/[:\-–]/)[0].trim()} vs the field` : 'Your app vs the field'}</h1>
+                    <h1 className="ptitle">Check any app.</h1>
+                    <p className="psub">Worldwide ratings, competitors and what their users complain about. Dragonfly is loaded first.</p>
                 </div>
                 <SearchBox initial={DEFAULT_APP_ID} busy={busy} onSearch={run} />
             </div>
-            <div style={{ marginTop: 28 }}><ProgressSteps steps={steps} label={label} error={error} /></div>
+            <ProgressSteps steps={steps} label={label} error={error} summary={summary} />
             {report ? (
                 <>
-                    <div className="grid2 sec">
+                    <div className="grid2 rsec">
                         <RatingCard app={report.app} world={report.world} noRatingsMessage={report.noRatingsMessage} />
                         <CountryBars countries={report.world.byCountry} />
                     </div>
-                    <div className="sec">
-                        <div className="row" style={{ marginBottom: 14 }}><h2>{report.competitors.length} competitors · ratings in 30 big markets</h2><span className="sub" style={{ margin: '0 0 0 auto', fontSize: 12 }}>click a column to sort</span></div>
+                    <div className="rsec">
+                        <div className="rhead"><h2>{report.competitors.length} competitors, rated in 30 big markets</h2><span>click a column to sort</span></div>
                         <CompetitorTable competitors={report.competitors} />
-                        {report.partial ? <p className="sub" style={{ fontSize: 12 }}>Some storefronts did not answer (Apple rate limit), so counts are a lower bound.</p> : null}
+                        {report.partial ? <p className="psub small">Some storefronts did not answer (Apple rate limit), so counts are a lower bound.</p> : null}
                     </div>
-                    <div className="sec"><h2>What users dislike about competitors</h2><ComplaintList items={report.complaints} /></div>
-                    <div className="sec"><h2>Your opening</h2><OpeningList items={report.openings} /></div>
+                    <div className="rsec"><div className="rhead"><h2>What their users dislike</h2></div><ComplaintList items={report.complaints} /></div>
+                    <div className="rsec"><div className="rhead"><h2>Your opening</h2></div><OpeningList items={report.openings} /></div>
                 </>
             ) : null}
         </>
