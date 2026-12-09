@@ -24,6 +24,14 @@ export type AgentRunner = (message: string) => Promise<RunOutput>
 export const NO_KEY_MESSAGE =
     'No model key is set. Put ANTHROPIC_API_KEY or GEMINI_API_KEY (free tier) in .env.local and restart `npm run dev`.'
 
+export const NO_DB_MESSAGE =
+    'The agent needs a database on the live site. Set OPENLOOPS_DB_URI (a free MongoDB Atlas cluster works).'
+
+/** The in-memory MongoDB fallback downloads a binary into the home folder, which serverless hosts do not allow. */
+export function needsDatabase(env: ModelEnv): boolean {
+    return !env.OPENLOOPS_DB_URI && Boolean(env.VERCEL || env.NODE_ENV === 'production')
+}
+
 export function hasModelKey(env: ModelEnv): boolean {
     return Boolean(env.ANTHROPIC_API_KEY || env.GEMINI_API_KEY)
 }
@@ -43,6 +51,7 @@ export function createAgentService({ env, runner }: { env: ModelEnv; runner: () 
         const text = message.trim()
         if (!text) return { kind: 'error', message: 'Ask a question first.' }
         if (!hasModelKey(env)) return { kind: 'no-key', message: NO_KEY_MESSAGE }
+        if (needsDatabase(env)) return { kind: 'no-key', message: NO_DB_MESSAGE }
         applyModelFallback(env)
         try {
             ready ??= runner()

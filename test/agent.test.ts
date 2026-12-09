@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { applyModelFallback, createAgentService, NO_KEY_MESSAGE, toolCallsFromChat } from '@/services/agent'
+import { applyModelFallback, createAgentService, NO_DB_MESSAGE, NO_KEY_MESSAGE, needsDatabase, toolCallsFromChat } from '@/services/agent'
 
 describe('agent service', () => {
     it('says how to add a key when none is set, without starting the agent', async () => {
@@ -7,6 +7,16 @@ describe('agent service', () => {
         const reply = await createAgentService({ env: {}, runner }).ask('hi')
         expect(reply).toEqual({ kind: 'no-key', message: NO_KEY_MESSAGE })
         expect(runner).not.toHaveBeenCalled()
+    })
+
+    it('asks for a database on serverless hosts instead of starting in-memory MongoDB', async () => {
+        const runner = vi.fn()
+        const reply = await createAgentService({ env: { GEMINI_API_KEY: 'x', VERCEL: '1' }, runner }).ask('hi')
+        expect(reply).toEqual({ kind: 'no-key', message: NO_DB_MESSAGE })
+        expect(runner).not.toHaveBeenCalled()
+        expect(needsDatabase({ NODE_ENV: 'production' })).toBe(true)
+        expect(needsDatabase({ NODE_ENV: 'production', OPENLOOPS_DB_URI: 'mongodb://x' })).toBe(false)
+        expect(needsDatabase({ NODE_ENV: 'development' })).toBe(false)
     })
 
     it('uses Gemini when only a Gemini key is set', () => {

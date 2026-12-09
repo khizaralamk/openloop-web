@@ -112,7 +112,7 @@ Open [http://localhost:3000](http://localhost:3000). The landing page and `/demo
 | Variable | Needed for | Notes |
 | --- | --- | --- |
 | `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` | `/agent` | One is enough. Gemini has a free tier. |
-| `OPENLOOPS_DB_URI` | `/agent` (optional locally) | MongoDB connection string. Without it a temporary in-memory MongoDB is used. Set it in production. |
+| `OPENLOOPS_DB_URI` | `/agent` (optional locally, **required in production**) | MongoDB connection string. Locally, without it a temporary in-memory MongoDB is used. On Vercel / in production the agent replies with a setup message until it is set. |
 
 Keys are read only on the server and never reach the browser.
 

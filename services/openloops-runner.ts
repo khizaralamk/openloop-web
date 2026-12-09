@@ -5,7 +5,7 @@ import { toolCallsFromChat } from './agent'
 
 /**
  * Builds the real Openloops agent once per server process, the same way examples/agent.ts does:
- * in-memory MongoDB when OPENLOOPS_DB_URI is unset, a demo actor with an inline profile,
+ * in-memory MongoDB when OPENLOOPS_DB_URI is unset (local dev only; the service refuses earlier in production), a demo actor with an inline profile,
  * the App Store tools and the secret guard. Everything is imported lazily because openloops
  * reads its configuration from the environment on first use.
  */
