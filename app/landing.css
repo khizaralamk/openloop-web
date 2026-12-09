@@ -107,3 +107,25 @@
     .ftitle { margin-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .caret, .spin { animation: none; } }
+
+/* How Openloops is used: a diagram that draws once */
+.wire { display: flex; align-items: stretch; margin-top: clamp(32px, 5vh, 56px); }
+.wnode { flex: 1 1 0; min-width: 0; display: grid; align-content: start; gap: 4px; padding: 14px 16px; background: var(--soft); opacity: 0; transform: translateY(8px); }
+.wnode b { font-weight: 500; font-size: 14px; }
+.wnode span { font-size: 12px; color: var(--grey); overflow-wrap: anywhere; }
+.wnode.agent { background: var(--ink); color: #fff; }
+.wnode.agent span { color: #b9c0cc; }
+.wseg { flex: 0 0 clamp(16px, 2.4vw, 32px); align-self: center; height: 2px; background: linear-gradient(90deg, #e11d48, #f472b6); transform: scaleX(0); transform-origin: left center; }
+.wire.on .wnode { opacity: 1; transform: none; transition: opacity var(--ms) ease var(--d), transform var(--ms) ease var(--d); }
+.wire.on .wseg { transform: scaleX(1); transition: transform var(--ms) ease calc(var(--d) + var(--ms)); }
+.wtags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.wtag { border: 0; background: var(--soft); color: var(--ink2); font-size: 12.5px; padding: 6px 10px; border-radius: var(--btn-radius); cursor: pointer; transition: background var(--t), color var(--t); }
+.wtag:hover, .wtag.sel { background: var(--ink); color: #fff; }
+.wline { margin-top: 12px; font-size: 14px; color: var(--grey); min-height: 3em; max-width: 70ch; }
+.wcode { margin-top: 20px; }
+@media (max-width: 860px) {
+    .wire { flex-direction: column; }
+    .wseg { flex-basis: 20px; width: 2px; height: auto; align-self: flex-start; margin-left: 24px; background: linear-gradient(180deg, #e11d48, #f472b6); transform: scaleY(0); transform-origin: center top; }
+    .wire.on .wseg { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) { .wnode, .wseg { transition: none !important; } }

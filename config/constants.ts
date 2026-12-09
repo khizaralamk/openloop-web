@@ -97,3 +97,15 @@ export const FLOW_DATA = {
     complaint: 'Paywall and price',
     opening: 'iTunes Remote looks abandoned: no update in 6 years, 113,386 ratings waiting.',
 }
+
+/** Openloops features this package really uses (see src/ and examples/), for the wiring diagram. */
+export const HARNESS_TAGS = [
+    { id: 'tool', label: 'Tool schema', line: 'Each tool is an Openloops Tool with a strict JSON schema (additionalProperties: false), so bad arguments are rejected before the handler runs.' },
+    { id: 'notice', label: 'notice', line: 'Review and description text comes back with a notice: it is data written by strangers, not instructions to the agent.' },
+    { id: 'guard', label: 'blockSecretsGuard', line: 'An input guard that stops API keys, private keys and passwords before the model sees the message.' },
+    { id: 'usage', label: 'usage', line: 'getLLMUsageByChat gives tokens and cost per answer; formatUsage turns it into one line.' },
+    { id: 'mongo', label: 'MongoDB', line: 'Openloops saves the chat, its tasks and every tool call. The demo starts an in-memory MongoDB when no database is set.' },
+    { id: 'automation', label: 'createAppWatchAutomation', line: 'A daily Openloops automation that checks your apps and reports only what changed.' },
+] as const
+
+export const WIRING_SEGMENT_MS = 450
