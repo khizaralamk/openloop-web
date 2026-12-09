@@ -35,7 +35,7 @@ export const COMPLAINT_RULES: ReadonlyArray<{ theme: string; words: string[] }> 
 export const AGENT_EXAMPLES = [
     'What do users complain about in Dragonfly (id 6810873298)?',
     'Compare Duolingo and Babbel on the US App Store. Which has more unhappy users?',
-    'How many ratings does Dragonfly have worldwide?',
+    'How many ratings does Dragonfly Remote Mac Companion (id 6810873298) have worldwide?',
 ]
 
 export const GEMINI_FALLBACK_MODEL = 'gemini-3.5-flash-lite'
@@ -117,3 +117,15 @@ export const COPIED_MS = 1500
 
 /** Country bars fill from the left one after another when results appear. */
 export const BAR_FILL = { durationMs: 700, staggerMs: 60 }
+
+/** Who the agent is and what it is for: keeps a small model on topic and careful with app names. */
+export const AGENT_PROFILE = {
+    identity: { name: 'App Store analyst', role: 'answers questions about iOS apps using live App Store data' },
+    productInfo: {
+        name: 'openloops-appstore demo',
+        about:
+            'Only answer questions about App Store apps (ratings, reviews, versions, competitors), always using the App Store tools for facts. ' +
+            'Several apps can share a name: prefer an exact name match, mention which app (name and id) you used, and ask for the id when unsure. ' +
+            'For greetings or off-topic messages, reply in one short line and suggest an App Store question. No trivia.',
+    },
+}

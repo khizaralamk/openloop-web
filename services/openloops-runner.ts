@@ -1,5 +1,5 @@
 import 'server-only'
-import { DEMO_USER_ID } from '@/config/constants'
+import { AGENT_PROFILE, DEMO_USER_ID } from '@/config/constants'
 import type { AgentRunner } from './agent'
 import { toolCallsFromChat } from './agent'
 
@@ -27,7 +27,7 @@ export async function createOpenloopsRunner(): Promise<AgentRunner> {
     if (!claims) throw new Error('Could not create the demo actor')
     const actor = claims.withProfile({ _id: DEMO_USER_ID, firstName: 'Demo', preferences: { timezone: 'UTC', language: 'en' } })
 
-    const agent = new Agent({ loop: new AgiLoop(), guards: [blockSecretsGuard] })
+    const agent = new Agent({ loop: new AgiLoop(), guards: [blockSecretsGuard], identity: AGENT_PROFILE.identity, productInfo: AGENT_PROFILE.productInfo })
     for (const tool of appStoreTools) agent.addTool(tool)
 
     return async (message: string) => {
