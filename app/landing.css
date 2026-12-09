@@ -69,9 +69,11 @@
 @media (max-width: 760px) { .ft-top { grid-template-columns: 1fr 1fr; } .ft-me { grid-column: 1 / -1; } }
 
 /* How it works: a flow that plays once */
-.flow { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(40px, 7vh, 72px); }
-.fline { position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: linear-gradient(90deg, #e11d48, #f472b6); transform-origin: left center; transform: scaleX(0); opacity: 0.85; }
-.flow.on .fline { transform: scaleX(1); transition: transform var(--total) cubic-bezier(0.4, 0, 0.2, 1); }
+.flow { --gap: clamp(20px, 3vw, 40px); position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 7vh, 72px); }
+.fline { display: none; }
+/* One segment per gap: from a step's marker to the next step's marker, so the line ends at the last step. */
+.fstage:not(:last-of-type)::after { content: ""; position: absolute; top: 11px; left: 32px; width: calc(100% + var(--gap) - 40px); height: 2px; background: linear-gradient(90deg, #e11d48, #f472b6); opacity: 0.85; transform-origin: left center; transform: scaleX(0); }
+.flow.on .fstage:not(:last-of-type)::after { transform: scaleX(1); transition: transform var(--fade) cubic-bezier(0.4, 0, 0.2, 1) calc(var(--d, 0ms) + var(--fade)); }
 .fstage { position: relative; display: grid; align-content: start; gap: 12px; opacity: 0; transform: translateY(10px); }
 .flow.on .fstage, .flow.on .fin { opacity: 1; transform: none; transition: opacity var(--fade) ease var(--d), transform var(--fade) ease var(--d); }
 .fin { opacity: 0; transform: translateY(6px); }
@@ -92,9 +94,9 @@
 .fopen { font-size: 15px; line-height: 1.5; color: var(--ink2); }
 @media (max-width: 860px) {
     .flow { grid-template-columns: 1fr; gap: 32px; padding-left: 40px; }
-    .fline { left: 11px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: center top; transform: scaleY(0); }
-    .flow.on .fline { transform: scaleY(1); }
+    .fstage:not(:last-of-type)::after { top: 32px; left: -29px; width: 2px; height: auto; bottom: calc(-1 * var(--gap) + 8px); transform-origin: center top; transform: scaleY(0); }
+    .flow.on .fstage:not(:last-of-type)::after { transform: scaleY(1); }
     .fnum { position: absolute; left: -40px; top: 0; }
     .ftitle { margin-top: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .fstage, .fin, .fline { transition: none !important; } .caret { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fstage, .fin, .fstage::after { transition: none !important; } .caret { animation: none; } }
