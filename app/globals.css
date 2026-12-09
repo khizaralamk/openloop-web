@@ -12,6 +12,7 @@
     --bar: #b9c0cc;
     --bar2: #8e97a6;
     --t: 170ms ease;
+    --btn-radius: 0; /* sharp buttons everywhere */
     --mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +44,7 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .grid2 { display: grid; gap: 16px; grid-template-columns: 1.1fr 1fr; }
 .grid2even { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 860px) { .grid2, .grid2even { grid-template-columns: 1fr; } }
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-weight: 500; cursor: pointer; transition: background var(--t), border-color var(--t), color var(--t); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--btn-radius); border: 1px solid var(--line); background: #fff; font-weight: 500; cursor: pointer; transition: background var(--t), border-color var(--t), color var(--t); }
 .btn:hover { background: var(--soft); }
 .btn.p { background: var(--ink); color: #fff; border-color: var(--ink); }
 .btn.p:hover { background: #2a2c31; }

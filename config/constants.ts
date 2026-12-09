@@ -51,7 +51,7 @@ export const LINKS = {
 /** Landing page motion and decoration. */
 export const LANDING = {
     gridCellPx: 56,
-    lineStrokePx: 10,
+    lineStrokePx: 12,
     growStartWidth: 0.75,
     growStartRadiusPx: 24,
     /** Share of the viewport height the preview scrolls through while it grows. */

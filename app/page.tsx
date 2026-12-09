@@ -10,8 +10,9 @@ export default function HomePage() {
             <GridBackground />
             <Hero />
             <HowItWorks />
-            <ToolGrid />
-            <SiteFooter />
+            <ToolGrid>
+                <SiteFooter />
+            </ToolGrid>
         </div>
     )
 }

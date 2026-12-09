@@ -76,7 +76,7 @@ tbody tr:hover { background: var(--soft); }
 .composer textarea { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; resize: vertical; min-height: 44px; outline: 0; transition: border-color var(--t); }
 .composer textarea:focus { border-color: var(--acc); }
 .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.examples button { cursor: pointer; transition: background var(--t); }
+.examples button { border-radius: var(--btn-radius); cursor: pointer; transition: background var(--t); }
 .examples button:hover { background: var(--soft); }
 
 /* Landing */
@@ -86,25 +86,29 @@ tbody tr:hover { background: var(--soft); }
 .topbar nav a { transition: color var(--t); }
 .topbar nav a:hover { color: var(--ink); }
 .landing { position: relative; overflow-x: clip; }
+/* Every landing section is exactly one screen; nothing spills into the next. */
+.landing > section { min-height: 100vh; min-height: 100svh; overflow: clip; display: flex; flex-direction: column; justify-content: center; }
 .landing > * { position: relative; z-index: 1; }
 .landing > .gridbg { position: absolute; z-index: 0; inset: 0 0 auto 0; height: 1400px; pointer-events: none;
     background-image: linear-gradient(to right, rgba(15, 17, 21, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 17, 21, 0.045) 1px, transparent 1px);
     -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 22%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%);
     mask-image: radial-gradient(ellipse 70% 60% at 50% 22%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%); }
-.hero { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
-.hero-in { position: relative; z-index: 1; padding: 120px 0 140px; max-width: 640px; }
+.landing > section.hero { position: relative; z-index: 2; justify-content: flex-start; }
+.hero > .land { flex: 1; display: flex; flex-direction: column; width: 100%; }
+.hero-in { position: relative; z-index: 1; margin: auto 0; padding: 48px 0 96px; max-width: 640px; }
 .hero h1 { font-size: 56px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; }
 .hero p { font-size: 18px; color: var(--grey); margin-top: 20px; max-width: 520px; }
 .ctas { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
 .ctas .btn { height: 42px; padding: 0 18px; }
-/* Sits over the hero and runs past its bottom border, never clipped by it. */
-.gline { position: absolute; right: 2vw; top: 24px; width: min(46vw, 640px); height: auto; aspect-ratio: 1140 / 1200; z-index: 0; pointer-events: none; overflow: visible; }
+/* Lives only inside the hero, in the empty right part; never under the text. */
+.gline { position: absolute; right: 0; top: 0; height: 100%; width: auto; aspect-ratio: 800 / 1070; z-index: 0; pointer-events: none; overflow: visible; }
+@media (max-width: 1180px) { .gline { display: none; } }
 .gline path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gl-draw 2.4s cubic-bezier(0.33, 0, 0.2, 1) 0.15s forwards; }
 @keyframes gl-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .gline path { animation: none; stroke-dashoffset: 0; } }
-@media (max-width: 760px) { .hero h1 { font-size: 40px; } .hero-in { padding: 72px 0 96px; } .land { padding: 0 20px; } .gline { opacity: 0.35; } }
-.lsec { padding: 96px 0; border-bottom: 1px solid var(--line); }
-.lsec:has(.growwrap) { padding-bottom: 0; border-bottom: 0; }
+@media (max-width: 760px) { .hero h1 { font-size: 40px; } .hero-in { padding: 72px 0 96px; } .land { padding: 0 20px; } }
+.lsec { padding: 40px 0; }
+
 .lsec h2 { font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; }
 .lsec .lead { color: var(--grey); margin-top: 8px; max-width: 560px; }
 .howsteps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
@@ -112,11 +116,13 @@ tbody tr:hover { background: var(--soft); }
 .howsteps b { font-weight: 500; display: block; }
 .howsteps .sub { margin: 4px 0 0; font-size: 13px; display: block; }
 @media (max-width: 860px) { .howsteps { grid-template-columns: 1fr; } }
-.growwrap { display: flex; justify-content: center; margin-top: 56px; }
-.grow { border: 1px solid var(--line); background: var(--side); overflow: hidden; will-change: width, border-radius; }
-.preview { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; padding: 40px; max-width: 1080px; margin: 0 auto; align-items: start; }
-.preview .card { padding: 16px; }
-.preview > :last-child { grid-column: 1 / -1; }
+.growwrap { display: flex; justify-content: center; margin-top: 28px; }
+.grow { background: #f6f7f9; overflow: hidden; will-change: width, border-radius; }
+.preview { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; padding: 24px 40px 12px; max-width: 1080px; margin: 0 auto; align-items: start; }
+.preview .card { padding: 16px; border: 0; border-color: transparent !important; background: #fff; }
+.preview .snap { grid-column: 1 / -1; font-size: 11.5px; color: var(--mute); }
+.preview .pcol { display: grid; gap: 16px; }
+.preview .cbar { margin-top: 7px; }
 @media (max-width: 860px) { .preview { grid-template-columns: 1fr; padding: 20px; } }
 .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 40px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .tools-grid div { padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -125,7 +131,8 @@ tbody tr:hover { background: var(--soft); }
 @media (max-width: 860px) { .tools-grid { grid-template-columns: 1fr; } }
 .snippet { margin-top: 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--side); padding: 18px 20px; font-size: 13px; line-height: 1.7; overflow: auto; color: var(--ink2); }
 .snippet .c { color: var(--mute); }
-.lfoot { padding-top: 32px; padding-bottom: 48px; display: flex; gap: 16px; flex-wrap: wrap; color: var(--mute); font-size: 13px; }
+.lfoot { margin-top: 64px; padding-top: 20px; display: flex; gap: 16px; flex-wrap: wrap; color: var(--mute); font-size: 13px; }
 .lfoot nav { margin-left: auto; display: flex; gap: 18px; }
 .lfoot a { transition: color var(--t); }
 .lfoot a:hover { color: var(--ink); }
+.lsec .preview h2 { font-size: 15px; letter-spacing: -0.01em; }

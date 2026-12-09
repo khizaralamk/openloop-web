@@ -6,9 +6,9 @@ const TOOLS = [
     { name: 'app_store_world_ratings', line: 'Ratings added up across every App Store country.' },
 ]
 
-export function ToolGrid() {
+export function ToolGrid({ children }: { children?: React.ReactNode }) {
     return (
-        <section className="lsec">
+        <section className="lsec" id="tools">
             <div className="land">
                 <div className="eyebrow">Five tools</div>
                 <h2 style={{ marginTop: 10 }}>Add them to any Openloops agent.</h2>
@@ -18,6 +18,7 @@ export function ToolGrid() {
                 </div>
                 <pre className="snippet"><span className="c">{"// npm install openloops-appstore\n"}</span>{"import { appStoreTools } from 'openloops-appstore'\n\nfor (const tool of appStoreTools) agent.addTool(tool)"}</pre>
             </div>
+            {children}
         </section>
     )
 }

@@ -1,0 +1,71 @@
+{
+  "capturedAt": "2026-12-09",
+  "appId": 6810873298,
+  "appName": "Dragonfly",
+  "world": {
+    "average": 5,
+    "total": 16,
+    "byCountry": [
+      {
+        "country": "in",
+        "rating": 5,
+        "count": 3
+      },
+      {
+        "country": "pk",
+        "rating": 5,
+        "count": 3
+      },
+      {
+        "country": "it",
+        "rating": 5,
+        "count": 2
+      },
+      {
+        "country": "mx",
+        "rating": 5,
+        "count": 2
+      },
+      {
+        "country": "be",
+        "rating": 5,
+        "count": 1
+      },
+      {
+        "country": "br",
+        "rating": 5,
+        "count": 1
+      },
+      {
+        "country": "gb",
+        "rating": 5,
+        "count": 1
+      },
+      {
+        "country": "id",
+        "rating": 5,
+        "count": 1
+      },
+      {
+        "country": "ph",
+        "rating": 5,
+        "count": 1
+      },
+      {
+        "country": "us",
+        "rating": 5,
+        "count": 1
+      }
+    ]
+  },
+  "openings": [
+    {
+      "title": "iTunes Remote looks abandoned",
+      "detail": "Last update 6 years ago, yet it has 113,381 ratings. Its users are waiting for something that still ships."
+    },
+    {
+      "title": "Win on \"paywall and price\"",
+      "detail": "It is the most common complaint (9 reviews) in TeamViewer Remote Control, iTunes Remote, AnyDesk Remote Desktop, Remote Mouse. Say in your first screenshot that Dragonfly Remote Mac Companion does not have this problem."
+    }
+  ]
+}

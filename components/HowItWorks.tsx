@@ -10,7 +10,7 @@ const STEPS = [
 
 export function HowItWorks() {
     return (
-        <section className="lsec">
+        <section className="lsec" id="how">
             <div className="land">
                 <div className="eyebrow">How it works</div>
                 <h2 style={{ marginTop: 10 }}>From one app id to a competitor brief.</h2>
