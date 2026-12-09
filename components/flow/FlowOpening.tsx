@@ -1,12 +1,12 @@
-import { FLOW, FLOW_DATA } from '@/config/constants'
+import { FLOW_DATA } from '@/config/constants'
+import { itemStyle, stageStyle, type P } from './stage'
 
-export function FlowOpening() {
-    const start = FLOW.stageMs * 3
+export function FlowOpening({ p }: { p: P }) {
     return (
-        <div className="fstage" style={{ ['--d' as string]: `${start}ms` }}>
+        <div className="fstage" style={stageStyle(p('stage4'))}>
             <span className="fnum">4</span>
             <p className="ftitle">Your opening</p>
-            <p className="fopen fin" style={{ ['--d' as string]: `${start + 150}ms` }}>{FLOW_DATA.opening}</p>
+            <p className="fopen fin" style={itemStyle(p('opening'))}>{FLOW_DATA.opening}</p>
         </div>
     )
 }

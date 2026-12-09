@@ -1,18 +1,18 @@
-'use client'
-import { FLOW, FLOW_DATA } from '@/config/constants'
-import { useTween } from './useStage'
+import { FLOW_DATA } from '@/config/constants'
+import { easeOut, itemProgress } from '@/lib/flow-timeline'
+import { itemStyle, stageStyle, type P } from './stage'
 
-export function FlowRatings({ on }: { on: boolean }) {
-    const start = FLOW.stageMs
-    const n = Math.round(useTween(on, FLOW_DATA.usRatings, FLOW_DATA.worldRatings, FLOW.countMs, start))
+export function FlowRatings({ p, seg }: { p: P; seg: number }) {
+    const n = Math.round(FLOW_DATA.usRatings + (FLOW_DATA.worldRatings - FLOW_DATA.usRatings) * easeOut(p('count')))
+    const chips = p('chips')
     return (
-        <div className="fstage" style={{ ['--d' as string]: `${start}ms` }}>
+        <div className="fstage" style={stageStyle(p('stage2'), seg)}>
             <span className="fnum">2</span>
             <p className="ftitle">Every country</p>
             <p className="fcount num">{n} <span>ratings</span></p>
             <div className="fchips">
                 {FLOW_DATA.countries.map((c, i) => (
-                    <span key={c.code} className="chip fin" style={{ ['--d' as string]: `${start + 200 + i * FLOW.staggerMs}ms` }}>{c.code}{c.code.startsWith('+') ? '' : ` ${c.count}`}</span>
+                    <span key={c.code} className="chip fin fpop" style={itemStyle(itemProgress(chips, i, FLOW_DATA.countries.length))}>{c.code}{c.code.startsWith('+') ? '' : ` ${c.count}`}</span>
                 ))}
             </div>
         </div>

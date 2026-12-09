@@ -66,11 +66,16 @@ export const LANDING = {
 
 /** "How it works" flow: timings (ms) and the real Dragonfly data it plays (from /demo, 9 Dec 2026). */
 export const FLOW = {
-    stageMs: 900,
-    fadeMs: 480,
-    staggerMs: 90,
     typeMsPerChar: 70,
+    enterMs: 400,
+    segmentMs: 450,
+    fadeMs: 450,
     countMs: 900,
+    chipMs: 120,
+    rowMs: 160,
+    complaintMs: 300,
+    openingMs: 600,
+    tickMs: 16,
 }
 
 export const FLOW_DATA = {

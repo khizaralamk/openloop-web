@@ -72,12 +72,18 @@
 .flow { --gap: clamp(20px, 3vw, 40px); position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(40px, 7vh, 72px); }
 .fline { display: none; }
 /* One segment per gap: from a step's marker to the next step's marker, so the line ends at the last step. */
-.fstage:not(:last-of-type)::after { content: ""; position: absolute; top: 11px; left: 32px; width: calc(100% + var(--gap) - 40px); height: 2px; background: linear-gradient(90deg, #e11d48, #f472b6); opacity: 0.85; transform-origin: left center; transform: scaleX(0); }
-.flow.on .fstage:not(:last-of-type)::after { transform: scaleX(1); transition: transform var(--fade) cubic-bezier(0.4, 0, 0.2, 1) calc(var(--d, 0ms) + var(--fade)); }
-.fstage { position: relative; display: grid; align-content: start; gap: 12px; opacity: 0; transform: translateY(10px); }
-.flow.on .fstage, .flow.on .fin { opacity: 1; transform: none; transition: opacity var(--fade) ease var(--d), transform var(--fade) ease var(--d); }
-.fin { opacity: 0; transform: translateY(6px); }
-.fslide { transform: translateX(-10px); }
+.fstage:not(:last-of-type)::after { content: ""; position: absolute; top: 11px; left: 32px; width: calc(100% + var(--gap) - 40px); height: 2px; background: linear-gradient(90deg, #e11d48, #f472b6); opacity: 0.85; transform-origin: left center; transform: scaleX(var(--seg, 0)); }
+/* Opacity and transform come from the timeline (--o, --seg), set inline; no CSS delays. */
+.fstage { position: relative; display: grid; align-content: start; gap: 12px; opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 10px)); }
+.fin { opacity: var(--o, 0); transform: translateY(calc((1 - var(--o, 0)) * 6px)); }
+.fslide { transform: translateX(calc((1 - var(--o, 0)) * -12px)); }
+.fpop { transform: scale(calc(0.9 + 0.1 * var(--o, 0))); }
+.fpill { transition: background var(--t); }
+.fpill.enter { background: #dfe2e7; }
+.spin { width: 12px; height: 12px; border: 1.5px solid var(--acc); border-top-color: transparent; border-radius: 50%; animation: sp 0.6s linear infinite; }
+.replay { margin-top: 28px; background: none; border: 0; padding: 0; color: var(--grey); font-size: 13px; cursor: pointer; transition: color var(--t), opacity var(--t); }
+.replay:hover { color: var(--ink); }
+.replay:disabled { opacity: 0; cursor: default; }
 .fnum { width: 24px; height: 24px; display: grid; place-items: center; background: var(--soft); color: var(--ink); font-size: 12px; font-weight: 500; }
 .ftitle { font-size: 15px; font-weight: 500; margin-top: 6px; }
 .fpill { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; background: var(--soft); color: var(--grey); font-size: 14px; }
@@ -94,9 +100,8 @@
 .fopen { font-size: 15px; line-height: 1.5; color: var(--ink2); }
 @media (max-width: 860px) {
     .flow { grid-template-columns: 1fr; gap: 32px; padding-left: 40px; }
-    .fstage:not(:last-of-type)::after { top: 32px; left: -29px; width: 2px; height: auto; bottom: calc(-1 * var(--gap) + 8px); transform-origin: center top; transform: scaleY(0); }
-    .flow.on .fstage:not(:last-of-type)::after { transform: scaleY(1); }
+    .fstage:not(:last-of-type)::after { top: 32px; left: -29px; width: 2px; height: auto; bottom: calc(-1 * var(--gap) + 8px); transform-origin: center top; transform: scaleY(var(--seg, 0)); }
     .fnum { position: absolute; left: -40px; top: 0; }
     .ftitle { margin-top: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .fstage, .fin, .fstage::after { transition: none !important; } .caret { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .caret, .spin { animation: none; } }
