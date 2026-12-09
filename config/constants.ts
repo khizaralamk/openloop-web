@@ -112,3 +112,5 @@ export const WIRING_SEGMENT_MS = 450
 
 /** Text shown in the fake browser bar above the demo screenshot. */
 export const SITE = { demoLabel: 'openloops-appstore · /demo' }
+
+export const COPIED_MS = 1500

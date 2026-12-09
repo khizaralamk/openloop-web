@@ -130,3 +130,20 @@
     .wire.on .wseg { transform: scaleY(1); }
 }
 @media (prefers-reduced-motion: reduce) { .wnode, .wseg { transition: none !important; } }
+
+/* Get started */
+.gs { list-style: none; display: grid; gap: clamp(28px, 4vh, 44px); margin-top: clamp(28px, 5vh, 48px); max-width: 860px; }
+.gs li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+.gs-n { font-size: 13px; color: var(--mute); padding-top: 3px; }
+.gs h3 { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.gs p { color: var(--grey); font-size: 14.5px; margin-top: 4px; max-width: 64ch; }
+.cblock { position: relative; margin-top: 12px; }
+.cblock .code { padding-right: 84px; white-space: pre; }
+.copybtn { position: absolute; top: 8px; right: 8px; min-width: 64px; height: 30px; padding: 0 10px; border: 0; border-radius: var(--btn-radius); background: #fff; color: var(--ink); font-size: 12px; cursor: pointer; transition: background var(--t), color var(--t); }
+.copybtn:hover { background: var(--ink); color: #fff; }
+.copybtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.gs-web { margin-top: clamp(32px, 5vh, 48px); font-size: 15px; color: var(--grey); }
+.gs-web a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (max-width: 560px) { .gs li { grid-template-columns: minmax(0, 1fr); } .gs-n { padding: 0; } }
+.gs, .gs li, .gs-body { min-width: 0; }
+@media (max-width: 560px) { .cblock .code { padding-right: 16px; } .copybtn { position: static; margin-top: 6px; background: var(--soft); } }

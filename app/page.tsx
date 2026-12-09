@@ -3,7 +3,7 @@ import { Hero } from '@/components/Hero'
 import { HowItWorks } from '@/components/HowItWorks'
 import { ProductShot } from '@/components/ProductShot'
 import { SiteFooter } from '@/components/SiteFooter'
-import { UseIt } from '@/components/UseIt'
+import { GetStarted } from '@/components/GetStarted'
 import { Wiring } from '@/components/Wiring'
 
 export default function HomePage() {
@@ -14,7 +14,7 @@ export default function HomePage() {
             <HowItWorks />
             <Wiring />
             <ProductShot />
-            <UseIt />
+            <GetStarted />
             <SiteFooter />
         </div>
     )
