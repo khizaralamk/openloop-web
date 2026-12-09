@@ -42,7 +42,7 @@ export const GEMINI_FALLBACK_MODEL = 'gemini-3.5-flash-lite'
 export const DEMO_USER_ID = '6ab56894eb20887d1ef7942c'
 
 export const LINKS = {
-    github: 'https://github.com/khizaralamk/openloops-appstore',
+    github: 'https://github.com/khizaralamk/openloop-appstore',
     npm: 'https://www.npmjs.com/package/openloops-appstore',
     author: 'https://www.khizaralamk.com',
     dragonfly: 'https://getthedragonfly.com',
