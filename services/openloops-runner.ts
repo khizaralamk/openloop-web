@@ -36,8 +36,10 @@ export async function createOpenloopsRunner(): Promise<AgentRunner> {
         const last = chat?.messages?.at(-1)
         const answer = chat?.lastAnswer
         const usage = answer ? formatUsage(await getLLMUsageByChat({ chatId: String(chat!._id), actor })) : null
+        const failure = (result as { error?: unknown; errorCode?: unknown })
         return {
             answer,
+            error: failure.error ? String(failure.error) : undefined,
             blockedReply: last?.role === 'assistant' && last.source === 'harness' ? last.content : undefined,
             toolCalls: toolCallsFromChat(chat as never),
             usage,

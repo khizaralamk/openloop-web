@@ -17,6 +17,8 @@ export interface RunOutput {
     blockedReply?: string
     toolCalls: ToolCall[]
     usage: string | null
+    /** The reason Openloops gives when a run fails (provider/model errors). Never contains keys. */
+    error?: string
 }
 
 export type AgentRunner = (message: string) => Promise<RunOutput>
@@ -59,7 +61,8 @@ export function createAgentService({ env, runner }: { env: ModelEnv; runner: () 
             const out = await run(text)
             if (out.answer) return { kind: 'answer', answer: out.answer, toolCalls: out.toolCalls, usage: out.usage }
             if (out.blockedReply) return { kind: 'blocked', message: out.blockedReply }
-            return { kind: 'error', message: 'The agent did not answer. Check the server log (401/403 = wrong key, 404 = model not available to your key).' }
+            if (out.error) console.error('[agent] run failed:', out.error)
+            return { kind: 'error', message: out.error ? `The agent did not answer: ${out.error}` : 'The agent did not answer. Check the server log (401/403 = wrong key, 404 = model not available to your key).' }
         } catch (error) {
             ready = null
             return { kind: 'error', message: error instanceof Error ? error.message : String(error) }
