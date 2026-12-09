@@ -29,7 +29,7 @@
 .big { font-size: clamp(56px, 7vw, 88px); font-weight: 400; letter-spacing: -0.04em; }
 .appicon { border: 0; }
 .facts { border-top: 0; padding-top: 0; }
-.cbar { grid-template-columns: minmax(90px, 28%) 1fr 56px; }
+.cbar { grid-template-columns: minmax(90px, 28%) 1fr auto; }
 
 .tablewrap { overflow: visible; }
 .tablewrap th { position: sticky; top: 0; background: #fff; z-index: 1; border-bottom: 1px solid var(--soft); padding-left: 0; }
