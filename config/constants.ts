@@ -47,3 +47,13 @@ export const LINKS = {
     author: 'https://www.khizaralamk.com',
     dragonfly: 'https://apps.apple.com/app/id6810873298',
 }
+
+/** Landing page motion and decoration. */
+export const LANDING = {
+    gridCellPx: 56,
+    lineStrokePx: 10,
+    growStartWidth: 0.75,
+    growStartRadiusPx: 24,
+    /** Share of the viewport height the preview scrolls through while it grows. */
+    growScrollSpan: 0.7,
+}

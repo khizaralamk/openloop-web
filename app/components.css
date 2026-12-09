@@ -85,29 +85,39 @@ tbody tr:hover { background: var(--soft); }
 .topbar nav { margin-left: auto; display: flex; gap: 22px; color: var(--grey); font-size: 13.5px; }
 .topbar nav a { transition: color var(--t); }
 .topbar nav a:hover { color: var(--ink); }
-.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.landing { position: relative; overflow-x: clip; }
+.landing > * { position: relative; z-index: 1; }
+.landing > .gridbg { position: absolute; z-index: 0; inset: 0 0 auto 0; height: 1400px; pointer-events: none;
+    background-image: linear-gradient(to right, rgba(15, 17, 21, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 17, 21, 0.045) 1px, transparent 1px);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 22%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 22%, #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 80%); }
+.hero { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
 .hero-in { position: relative; z-index: 1; padding: 120px 0 140px; max-width: 640px; }
 .hero h1 { font-size: 56px; line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; }
 .hero p { font-size: 18px; color: var(--grey); margin-top: 20px; max-width: 520px; }
 .ctas { display: flex; gap: 10px; margin-top: 32px; flex-wrap: wrap; }
 .ctas .btn { height: 42px; padding: 0 18px; }
-.gline { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+/* Sits over the hero and runs past its bottom border, never clipped by it. */
+.gline { position: absolute; right: 2vw; top: 24px; width: min(46vw, 640px); height: auto; aspect-ratio: 1140 / 1200; z-index: 0; pointer-events: none; overflow: visible; }
 .gline path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: gl-draw 2.4s cubic-bezier(0.33, 0, 0.2, 1) 0.15s forwards; }
 @keyframes gl-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .gline path { animation: none; stroke-dashoffset: 0; } }
 @media (max-width: 760px) { .hero h1 { font-size: 40px; } .hero-in { padding: 72px 0 96px; } .land { padding: 0 20px; } .gline { opacity: 0.35; } }
 .lsec { padding: 96px 0; border-bottom: 1px solid var(--line); }
+.lsec:has(.growwrap) { padding-bottom: 0; border-bottom: 0; }
 .lsec h2 { font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; }
 .lsec .lead { color: var(--grey); margin-top: 8px; max-width: 560px; }
-.how { display: grid; grid-template-columns: 1fr 1.35fr; gap: 48px; margin-top: 44px; align-items: start; }
-.how ol { list-style: none; display: grid; gap: 4px; }
-.how ol > li { display: flex; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
-.how ol > li:first-child { border-top: 0; }
-.how ol > li b { font-weight: 500; display: block; }
-.how ol > li span.sub { margin: 2px 0 0; font-size: 13px; display: block; }
-.preview { border: 1px solid var(--line); border-radius: 14px; background: var(--side); padding: 18px; display: grid; gap: 12px; }
+.howsteps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
+.howsteps > li { display: flex; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.howsteps b { font-weight: 500; display: block; }
+.howsteps .sub { margin: 4px 0 0; font-size: 13px; display: block; }
+@media (max-width: 860px) { .howsteps { grid-template-columns: 1fr; } }
+.growwrap { display: flex; justify-content: center; margin-top: 56px; }
+.grow { border: 1px solid var(--line); background: var(--side); overflow: hidden; will-change: width, border-radius; }
+.preview { display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; padding: 40px; max-width: 1080px; margin: 0 auto; align-items: start; }
 .preview .card { padding: 16px; }
-@media (max-width: 860px) { .how { grid-template-columns: 1fr; } }
+.preview > :last-child { grid-column: 1 / -1; }
+@media (max-width: 860px) { .preview { grid-template-columns: 1fr; padding: 20px; } }
 .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 40px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .tools-grid div { padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .tools-grid code { font-size: 13px; color: var(--ink); }
