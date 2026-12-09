@@ -64,3 +64,16 @@
 .btn.p:disabled { opacity: 1; background: var(--ink); color: #fff; cursor: default; }
 .topbar .brand { white-space: nowrap; }
 @media (max-width: 420px) { .topbar .brand { font-size: 13px; gap: 8px; } .topbar nav { gap: 12px; font-size: 13px; } }
+
+/* Responsive pass: bars share one value column; meta labels and numbers never wrap. */
+.cbar { grid-template-columns: minmax(72px, clamp(96px, 30%, 150px)) minmax(0, 1fr) 10ch; gap: clamp(8px, 1.5vw, 12px); }
+.cval { min-width: 0; }
+.rhead { flex-wrap: wrap; row-gap: 4px; }
+.rhead span { white-space: nowrap; }
+.tablewrap td.num, .tablewrap th { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 760px) {
+    .tablewrap { overscroll-behavior-x: contain; }
+    .tablewrap th:first-child, .tablewrap td:first-child { position: sticky; left: 0; z-index: 2; background: #fff; padding-right: 12px; }
+    .tablewrap th:first-child { z-index: 3; }
+    .tablewrap .tname { display: inline-block; max-width: clamp(96px, 34vw, 180px); vertical-align: middle; }
+}
