@@ -19,7 +19,7 @@
 /* Hero */
 .hero { justify-content: center; }
 .hero .wrap { position: relative; z-index: 1; }
-.display { font-size: clamp(40px, 6.4vw, 88px); font-weight: 400; line-height: 1; letter-spacing: -0.04em; max-width: 13ch; }
+.display { font-size: clamp(36px, 5vw, 68px); font-weight: 400; line-height: 1.04; letter-spacing: -0.035em; max-width: 14ch; }
 .lede { margin-top: clamp(18px, 2.6vh, 28px); font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; color: var(--grey); max-width: 40ch; }
 .act { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); margin-top: clamp(28px, 4vh, 40px); flex-wrap: wrap; }
 .act .btn { height: 48px; padding: 0 24px; font-size: 15px; }
