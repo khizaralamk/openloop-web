@@ -59,3 +59,22 @@ describe('buildOpenings', () => {
         expect(ops.map((o) => o.title)).toEqual(['Old Remote looks abandoned', 'Win on "ads"', 'Old Remote has unhappy users', 'Get the first ratings'])
     })
 })
+
+describe('complaintThemes quotes', () => {
+    it('never quotes the same review under two themes of one app', () => {
+        const themes = complaintThemes(
+            [
+                { title: '', text: 'Disconnects all the time and the subscription is too expensive', rating: 1 },
+                { title: '', text: 'Keeps losing connection', rating: 2 },
+            ],
+            COMPLAINT_RULES,
+        )
+        const conn = themes.find((t) => t.theme === 'Connection drops')!
+        const pay = themes.find((t) => t.theme === 'Paywall and price')!
+        expect(conn.count).toBe(2)
+        expect(conn.quote).toContain('Disconnects')
+        expect(pay.quote).toBeNull() // its only review is already quoted above
+        const quotes = themes.map((t) => t.quote).filter(Boolean)
+        expect(new Set(quotes).size).toBe(quotes.length)
+    })
+})

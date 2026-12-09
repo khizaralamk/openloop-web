@@ -10,20 +10,29 @@ export type ComplaintRules = ReadonlyArray<{ theme: string; words: string[] }>
 
 const MAX_QUOTE = 140
 
-/** Groups 1 to 3 star reviews into themes by keyword. Each review counts once per theme. */
+/**
+ * Groups 1 to 3 star reviews into themes by keyword. Each review counts once per theme. Each theme
+ * gets a sample quote from a review not already quoted under another theme (most common theme picks
+ * first); if none is left, the quote is null.
+ */
 export function complaintThemes(reviews: ReviewLike[], rules: ComplaintRules): ComplaintTheme[] {
-    const found = new Map<string, ComplaintTheme>()
-    for (const review of reviews) {
-        if (review.rating > 3) continue
+    const found = new Map<string, number[]>()
+    reviews.forEach((review, i) => {
+        if (review.rating > 3) return
         const body = ` ${review.title} ${review.text} `.toLowerCase()
         for (const rule of rules) {
             if (!rule.words.some((w) => body.includes(w))) continue
-            const hit = found.get(rule.theme)
-            if (hit) hit.count++
-            else found.set(rule.theme, { theme: rule.theme, count: 1, quote: quote(review.text || review.title) })
+            found.set(rule.theme, [...(found.get(rule.theme) ?? []), i])
         }
-    }
-    return [...found.values()].sort((a, b) => b.count - a.count)
+    })
+    const used = new Set<number>()
+    return [...found.entries()]
+        .sort((a, b) => b[1].length - a[1].length)
+        .map(([theme, idx]) => {
+            const pick = idx.find((i) => !used.has(i))
+            if (pick !== undefined) used.add(pick)
+            return { theme, count: idx.length, quote: pick === undefined ? null : quote(reviews[pick].text || reviews[pick].title) }
+        })
 }
 
 export function quote(text: string): string {

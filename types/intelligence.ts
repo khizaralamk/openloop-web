@@ -35,7 +35,7 @@ export interface Competitor {
 export interface ComplaintTheme {
     theme: string
     count: number
-    quote: string
+    quote: string | null
 }
 
 export interface CompetitorComplaints {

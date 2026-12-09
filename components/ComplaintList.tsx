@@ -11,7 +11,7 @@ export function ComplaintList({ items }: { items: CompetitorComplaints[] }) {
                     {c.themes.slice(0, 3).map((t) => (
                         <div key={t.theme} style={{ marginTop: 12 }}>
                             <div className="row" style={{ gap: 8 }}><span className="chip">{t.theme}</span><span className="sub num" style={{ margin: 0, fontSize: 12 }}>{t.count}×</span></div>
-                            <p className="q">“{t.quote}”</p>
+                            {t.quote ? <p className="q">“{t.quote}”</p> : null}
                         </div>
                     ))}
                 </div>
