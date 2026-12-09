@@ -75,6 +75,15 @@ The `/demo` page does not use a model. It calls the package functions (`getWorld
 
 ## Tech stack
 
+<p>
+  <img src="https://skillicons.dev/icons?i=nextjs,react,ts,nodejs,mongodb,vercel,vitest,css" alt="Next.js, React, TypeScript, Node.js, MongoDB, Vercel, Vitest, CSS" />
+</p>
+
+![Openloops](https://img.shields.io/badge/agent-Openloops-111?style=flat-square)
+![openloops-appstore](https://img.shields.io/npm/v/openloops-appstore?label=openloops-appstore&style=flat-square&color=111)
+![Node 22](https://img.shields.io/badge/node-22%2B-111?style=flat-square&logo=nodedotjs)
+![License MIT](https://img.shields.io/badge/license-MIT-111?style=flat-square)
+
 | Area | Choice |
 | --- | --- |
 | Framework | Next.js (App Router), React, TypeScript |
