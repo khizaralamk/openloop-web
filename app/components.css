@@ -112,17 +112,20 @@ tbody tr:hover { background: var(--soft); }
 .lsec h2 { font-size: 28px; letter-spacing: -0.025em; line-height: 1.2; }
 .lsec .lead { color: var(--grey); margin-top: 8px; max-width: 560px; }
 .howsteps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
-.howsteps > li { display: flex; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+.howsteps > li { display: flex; gap: 12px; }
 .howsteps b { font-weight: 500; display: block; }
 .howsteps .sub { margin: 4px 0 0; font-size: 13px; display: block; }
 @media (max-width: 860px) { .howsteps { grid-template-columns: 1fr; } }
-.growwrap { display: flex; justify-content: center; margin-top: 28px; }
+.growwrap { display: flex; justify-content: center; margin: 28px auto 0; max-width: 1080px; padding: 0 32px; width: 100%; }
 .grow { background: #f6f7f9; overflow: hidden; will-change: width, border-radius; }
-.preview { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; padding: 24px 40px 12px; max-width: 1080px; margin: 0 auto; align-items: start; }
-.preview .card { padding: 16px; border: 0; border-color: transparent !important; background: #fff; }
+.preview { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; padding: 24px 24px 12px; align-items: stretch; }
+.preview .card { padding: 16px 18px; border: 0; border-color: transparent !important; background: #fff; border-radius: var(--btn-radius); }
+.preview > .card { height: 100%; }
+.preview .ops li { border-top: 0; padding: 10px 0; }
 .preview .snap { grid-column: 1 / -1; font-size: 11.5px; color: var(--mute); }
-.preview .pcol { display: grid; gap: 16px; }
-.preview .cbar { margin-top: 7px; }
+.preview .pcol { display: grid; gap: 16px; grid-template-rows: auto 1fr; }
+.preview .pcol > .card:last-child { display: flex; align-items: center; }
+.preview .cbar { margin-top: 7px; grid-template-columns: minmax(96px, 26%) 1fr 52px; }
 @media (max-width: 860px) { .preview { grid-template-columns: 1fr; padding: 20px; } }
 .tools-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 40px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
 .tools-grid div { padding: 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }

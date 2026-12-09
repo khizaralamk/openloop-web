@@ -53,7 +53,7 @@ export const LANDING = {
     gridCellPx: 56,
     lineStrokePx: 44,
     growStartWidth: 0.75,
-    growStartRadiusPx: 24,
+    growStartRadiusPx: 0,
     /** Share of the viewport height the preview scrolls through while it grows. */
     growScrollSpan: 0.7,
 }
