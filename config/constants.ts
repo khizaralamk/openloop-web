@@ -114,3 +114,6 @@ export const WIRING_SEGMENT_MS = 450
 export const SITE = { demoLabel: 'openloops-appstore · /demo' }
 
 export const COPIED_MS = 1500
+
+/** Country bars fill from the left one after another when results appear. */
+export const BAR_FILL = { durationMs: 700, staggerMs: 60 }
