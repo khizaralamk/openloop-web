@@ -109,3 +109,6 @@ export const HARNESS_TAGS = [
 ] as const
 
 export const WIRING_SEGMENT_MS = 450
+
+/** Text shown in the fake browser bar above the demo screenshot. */
+export const SITE = { demoLabel: 'openloops-appstore · /demo' }
