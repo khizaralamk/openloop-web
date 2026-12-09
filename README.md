@@ -2,7 +2,7 @@
 
 A Next.js sample site for [`openloops-appstore`](https://www.npmjs.com/package/openloops-appstore), built on [`openloops`](https://www.npmjs.com/package/openloops).
 
-![Home page](docs/home.webp)
+![Home page](docs/home.png)
 
 ## Pages
 
