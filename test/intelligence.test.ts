@@ -26,7 +26,7 @@ describe('intelligence service', () => {
     })
 
     it('resolves a name with search and shows the no-ratings message', async () => {
-        const client = fakeClient({ getWorldRatings: async () => ({ average: null, total: 0, countriesChecked: 155, byCountry: [] }) })
+        const client = fakeClient({ getWorldRatings: async () => ({ average: null, total: 0, countriesChecked: 155, countriesFailed: [], byCountry: [] }) })
         const report = await createIntelligenceService({ client, now }).run('dragonfly', () => {})
         expect(report.noRatingsMessage).toBe("No one has rated Dragonfly: Remote Mac Companion yet :( Why don't you become the first one?")
     })

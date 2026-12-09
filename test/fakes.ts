@@ -26,9 +26,9 @@ export function fakeClient(overrides: Partial<AppStoreClient> = {}): AppStoreCli
         },
         getWorldRatings: async (id, opts): Promise<WorldRatings> => {
             calls.push(`world:${id}:${opts?.countries?.length ?? 'all'}`)
-            if (String(id) === String(MAIN.id)) return { average: 5, total: 16, countriesChecked: 155, byCountry: [{ country: 'us', rating: 5, count: 10 }, { country: 'gb', rating: 5, count: 6 }] }
+            if (String(id) === String(MAIN.id)) return { average: 5, total: 16, countriesChecked: 155, countriesFailed: [], byCountry: [{ country: 'us', rating: 5, count: 10 }, { country: 'gb', rating: 5, count: 6 }] }
             const s = RIVALS.find((r) => String(r.id) === String(id))!
-            return { average: s.rating, total: s.ratingCount * 3, countriesChecked: opts?.countries?.length ?? 155, byCountry: [] }
+            return { average: s.rating, total: s.ratingCount * 3, countriesChecked: opts?.countries?.length ?? 155, countriesFailed: [], byCountry: [] }
         },
         noRatingsMessage: (n, c) => `No one has rated ${n} in ${c}`,
         getIcons: async (ids) => Object.fromEntries(ids.map((i) => [i, `https://icons/${i}.jpg`])),
