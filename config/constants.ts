@@ -45,8 +45,14 @@ export const LINKS = {
     github: 'https://github.com/khizaralamk/openloops-appstore',
     npm: 'https://www.npmjs.com/package/openloops-appstore',
     author: 'https://www.khizaralamk.com',
-    dragonfly: 'https://apps.apple.com/app/id6810873298',
+    dragonfly: 'https://getthedragonfly.com',
+    linkedin: 'https://www.linkedin.com/in/khizar-alam-5718532a5',
 }
+
+/** Numbers shown on the landing page, from the /demo run on Dragonfly (9 Dec 2026). */
+export const DEMO_FACTS = { date: '9 Dec 2026', worldRatings: 16, usRatings: 1, countries: 10, competitors: 8, abandonedApp: 'iTunes Remote', abandonedRatings: 113386, abandonedYears: 6 }
+
+export const TOOL_NAMES = ['app_store_search', 'app_store_app_details', 'app_store_reviews', 'app_store_compare', 'app_store_world_ratings']
 
 /** Landing page motion and decoration. */
 export const LANDING = {
@@ -56,4 +62,33 @@ export const LANDING = {
     growStartRadiusPx: 0,
     /** Share of the viewport height the preview scrolls through while it grows. */
     growScrollSpan: 0.7,
+}
+
+/** "How it works" flow: timings (ms) and the real Dragonfly data it plays (from /demo, 9 Dec 2026). */
+export const FLOW = {
+    stageMs: 900,
+    fadeMs: 480,
+    staggerMs: 90,
+    typeMsPerChar: 70,
+    countMs: 900,
+}
+
+export const FLOW_DATA = {
+    query: 'Dragonfly',
+    usRatings: 1,
+    worldRatings: 16,
+    countries: [
+        { code: 'IN', count: 3 },
+        { code: 'PK', count: 3 },
+        { code: 'IT', count: 2 },
+        { code: 'MX', count: 2 },
+        { code: '+6', count: 6 },
+    ],
+    rivals: [
+        { name: 'TeamViewer', rating: 4.7, ratings: 204311 },
+        { name: 'AnyDesk', rating: 4.7, ratings: 147064 },
+        { name: 'iTunes Remote', rating: 4.6, ratings: 113386 },
+    ],
+    complaint: 'Paywall and price',
+    opening: 'iTunes Remote looks abandoned: no update in 6 years, 113,386 ratings waiting.',
 }

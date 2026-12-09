@@ -1,26 +1,20 @@
 import Link from 'next/link'
-import { LINKS } from '@/config/constants'
+import { DEMO_FACTS, LINKS } from '@/config/constants'
 import { GradientLine } from './GradientLine'
-import { Icon } from './Icon'
+import { TopBar } from './TopBar'
 
 export function Hero() {
     return (
-        <section className="hero">
+        <section className="panel hero">
             <GradientLine />
-            <div className="land">
-                <header className="topbar">
-                    <Link className="brand" href="/" style={{ padding: 0 }}><i />openloops-appstore</Link>
-                    <nav><Link href="/demo">Demo</Link><Link href="/agent">Agent</Link><a href={LINKS.github}>GitHub</a></nav>
-                </header>
-                <div className="hero-in">
-                    <div className="eyebrow">Tools for Openloops agents</div>
-                    <h1 style={{ marginTop: 14 }}>Know any app on the App Store.</h1>
-                    <p>App Store tools for Openloops agents: worldwide ratings, reviews and competitors for any iOS app. No API key.</p>
-                    <div className="ctas">
-                        <Link className="btn p" href="/demo">Try the demo <Icon name="arrow" size={16} /></Link>
-                        <a className="btn" href={LINKS.github}>View on GitHub</a>
-                        <a className="btn" href={LINKS.npm}>npm</a>
-                    </div>
+            <TopBar />
+            <div className="wrap">
+                <h1 className="display">Know any app on the App Store.</h1>
+                <p className="lede">Dragonfly has {DEMO_FACTS.worldRatings} ratings worldwide. The US store shows {DEMO_FACTS.usRatings}. This finds the other {DEMO_FACTS.worldRatings - DEMO_FACTS.usRatings}, plus the reviews and the competitors, as tools for an Openloops agent.</p>
+                <div className="act">
+                    <Link className="btn p" href="/demo">Try the demo</Link>
+                    <a className="tlink" href={LINKS.github}>GitHub ↗</a>
+                    <a className="tlink" href={LINKS.npm}>npm ↗</a>
                 </div>
             </div>
         </section>

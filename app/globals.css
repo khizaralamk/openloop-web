@@ -37,7 +37,7 @@ h1 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.
 h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
 .sub { color: var(--grey); margin-top: 6px; }
 .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); font-weight: 500; }
-.card { border: 1px solid var(--line); border-radius: 12px; padding: 22px; background: #fff; transition: border-color var(--t); }
+.card { border: 1px solid var(--line); border-radius: var(--btn-radius); padding: 22px; background: #fff; transition: border-color var(--t); }
 .row { display: flex; align-items: center; gap: 12px; }
 .sec { margin-top: 44px; }
 .sec > h2 { margin-bottom: 14px; }
