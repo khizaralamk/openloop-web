@@ -22,7 +22,7 @@ export interface RunOutput {
 export type AgentRunner = (message: string) => Promise<RunOutput>
 
 export const NO_KEY_MESSAGE =
-    'No model key is set. Put ANTHROPIC_API_KEY or GEMINI_API_KEY (free tier) in examples/web/.env.local and restart `npm run dev`.'
+    'No model key is set. Put ANTHROPIC_API_KEY or GEMINI_API_KEY (free tier) in .env.local and restart `npm run dev`.'
 
 export function hasModelKey(env: ModelEnv): boolean {
     return Boolean(env.ANTHROPIC_API_KEY || env.GEMINI_API_KEY)

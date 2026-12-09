@@ -29,7 +29,8 @@ npm run live -- 6810873298`,
         code: `cp .env.example .env
 npm run example -- "How many ratings does Dragonfly have worldwide?"`,
     },
-    { title: 'Run this website locally', line: 'The Next.js site you are looking at.', code: 'cd examples/web && npm install && npm run dev' },
+    { title: 'Run this website locally', line: 'The Next.js site you are looking at.', code: `git clone https://github.com/khizaralamk/openloop-web.git
+cd openloop-web && npm install && npm run dev` },
 ]
 
 export function GetStarted() {

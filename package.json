@@ -1,5 +1,5 @@
 {
-  "name": "openloops-appstore-web",
+  "name": "openloop-web",
   "private": true,
   "version": "0.1.0",
   "description": "Sample Next.js site that uses openloops-appstore: App Store intelligence and an Openloops agent chat.",

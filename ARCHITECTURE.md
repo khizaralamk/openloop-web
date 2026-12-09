@@ -1,6 +1,6 @@
 # Architecture
 
-A Next.js (App Router) sample site for `openloops-appstore`. The package is a local dependency (`file:../..`, installed as a copy via `.npmrc` `install-links=true`, so `openloops` resolves to one copy).
+A Next.js (App Router) sample site for `openloops-appstore`. It installs `openloops-appstore` and `openloops` from npm.
 
 ```
 app/          routes and route handlers only
